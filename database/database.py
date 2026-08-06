@@ -7,73 +7,79 @@ FILENAME = "data/online_shop.db"
 
 
 def create_table(table_name, values):
+    columns = ", ".join(f"{key} {value}" for key, value in values.items())
+
     with sqlite3.connect(FILENAME) as connection:
         cursor = connection.cursor()
-        cursor.execute("""CREATE TABLE ? (?);""", (table_name, values))
+
+        cursor.execute(f"CREATE TABLE IF NOT EXISTS {table_name} ({columns});")
+
+        connection.commit()
+        return "Succes, Created table."
 
 
 """INSERT TABLE"""
 
 
-def insert_table():
-    pass
+# INSERT INTO ids (keys, value) VALUES (8, 12345678)
+def insert_table(table_name, values):
+    key_ = ", ".join(values.keys())
+    placeholders = ", ".join("?" for _ in values)
+    data = tuple(values.values())
+
+    with sqlite3.connect(FILENAME) as connection:
+        cursor = connection.cursor()
+        cursor.execute(
+            f"INSERT INTO {table_name} ({key_}) VALUES ({placeholders});",
+            data,
+        )
+        connection.commit()
+        return "Succes, Inserted table."
 
 
 """UPDATE TABLE"""
 
 
-def update_table():
-    pass
+# UPDATE ids SET keys = '', value= '' WHERE id = 1;
+def update_table(table_name, update_values, id):
+    columns = ", ".join(f"{key} = ?" for key in update_values)
+
+    with sqlite3.connect(FILENAME) as connection:
+        cursor = connection.cursor()
+        cursor.execute(
+            f"UPDATE {table_name} SET {columns} WHERE id = ?;",
+            (*update_values.values(), id),
+        )
+        connection.commit()
+        return "Succes, Updated table."
 
 
 """DELETE TABLE"""
 
 
-def delete_table():
-    pass
+# DELETE FROM ids WHERE id = 1
+def delete_table(table_name, id):
+    with sqlite3.connect(FILENAME) as connection:
+        cursor = connection.cursor()
+        cursor.execute(f"""DELETE FROM {table_name} WHERE id = ?""", (id,))
+        connection.commit()
+        return "Succes, Deleted table."
 
 
 """SELECT TABLE"""
 
 
-# SELECT * FROM table_name
+# SELECT * FROM ids
 def select_table(table_name):
     with sqlite3.connect(FILENAME) as connection:
         cursor = connection.cursor()
-        cursor.execute("""SELECT * FROM ?;""", (table_name,))
+        cursor.execute(f"""SELECT * FROM {table_name};""")
         rows = cursor.fetchall()
 
-        print(f"===== {table_name.upper()} Table =====")
-        if table_name == "ids":
-            for index, row in enumerate(rows, start=1):
-                print(f"{index}. ID: {row[0]} | Key: {row[1]} | Value: {row[2]} |")
+        if not rows:
+            print("No data found.")
+            return
 
-        elif table_name == "cart":
-            for index, row in enumerate(rows, start=1):
-                print(
-                    f"{index}. ID: {row[0]} | Card ID: {row[1]} | User ID: {row[2]} | Product ID: {row[3]} | quantity: {row[4]} | price: {row[5]} | stock_quantity: {row[6]} | added_at: {row[7]} |"
-                )
-
-        elif table_name == "category":
-            for index, row in enumerate(rows, start=1):
-                print(
-                    f"{index}. ID: {row[0]} | Category ID: {row[1]} | Name: {row[2]} | Description: {row[3]} |"
-                )
-
-        elif table_name == "orders":
-            for index, row in enumerate(rows, start=1):
-                print(
-                    f"{index}. ID: {row[0]} | Order ID: {row[1]} | User ID: {row[2]} | total_amount: {row[3]} | Shipping_address: {row[4]} | status: {row[5]} | Created_at: {row[7]} |"
-                )
-
-        elif table_name == "products":
-            for index, row in enumerate(rows, start=1):
-                print(
-                    f"{index}. ID: {row[0]} | Product ID: {row[1]} | Category ID: {row[2]} | Title: {row[3]} | Description: {row[4]} | Price: {row[5]} | stock_quantity: {row[7]} | is_active: {row[8]} | Created_at: {row[9]} |"
-                )
-
-        elif table_name == "products":
-            for index, row in enumerate(rows, start=1):
-                print(
-                    f"{index}. ID: {row[0]} | User ID: {row[1]} | Name: {row[2]} | Surname: {row[3]} | Username: {row[4]} | Password: {row[5]} | Phone number: {row[7]} | Balance: {row[8]} | role: {row[9]} | Created_at: {row[10]} |"
-                )
+        print(f"===== {table_name.upper()} Table =====\n")
+        for row in rows:
+            print(row)
