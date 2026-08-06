@@ -75,11 +75,12 @@ def select_table(table_name):
         cursor = connection.cursor()
         cursor.execute(f"""SELECT * FROM {table_name};""")
         rows = cursor.fetchall()
+        return rows
 
-        if not rows:
-            print("No data found.")
-            return
+        # if not rows:
+        #     print("No data found.")
+        #     return
 
-        print(f"===== {table_name.upper()} Table =====\n")
-        for row in rows:
-            print(row)
+        # print(f"===== {table_name.upper()} Table =====\n")
+        # for row in rows:
+        #     print(row)

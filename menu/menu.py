@@ -7,5 +7,5 @@ def menu_start():
 1. login
 2. register
 3. guest
-4. exit
+0. exit
 '''
