@@ -5,3 +5,9 @@ class Ids:
     def __init__(self, key, value):
         self.key = key
         self.value = value
+
+    def to_dict(self):
+        return {
+            "keys" : self.key,
+            "value" : self.value
+        }

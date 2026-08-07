@@ -10,3 +10,13 @@ class Cart:
         self.quantity = quantity
         self.price = price
         self.stock_quantity = stock_quantity
+
+    def to_dict(self):
+        return {
+            "card_id" : self.card_id,
+            "user_id" : self.user_id,
+            "product_id" : self.product_id,
+            "quantity" : self.quantity,
+            "price" : self.price,
+            "stock_quantity" :self.stock_quantity
+        }

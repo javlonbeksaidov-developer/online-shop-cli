@@ -9,3 +9,12 @@ class Order:
         self.total_amount = total_amount
         self.shipping_address = shipping_address
         self.status = status    # 'Pending', 'Processing', 'Completed', 'Cancelled'
+
+    def to_dict(self):
+        return {
+            "order_id" : self.order_id,
+            "user_id" : self.user_id,
+            "total_amount" : self.total_amount,
+            "shipping_address" : self.shipping_address,
+            "status" : self.status
+        }

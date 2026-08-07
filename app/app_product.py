@@ -12,4 +12,13 @@ class Product:
         self.stock_quantity = stock_quantity
         self.is_active = is_active
 
-
+    def to_dict(self):
+        return {
+            "product_id" : self.product_id,
+            "category_id" : self.category_id,
+            "title" : self.title,
+            "description" : self.description,
+            "price" : self.price,
+            "stock_quantity" : self.stock_quantity,
+            "is_active" : self.is_active
+        }
