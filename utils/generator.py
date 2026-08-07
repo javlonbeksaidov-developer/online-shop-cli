@@ -34,7 +34,3 @@ def generator_username(name, surname):
 
 def generator_password():
     return 12345678
-
-
-def check_generator_id():
-    id = generator_id()
